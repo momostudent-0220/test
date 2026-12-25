@@ -1,0 +1,8 @@
+    <section class="screen" id="itemEdit">
+      <div class="back-line"><button class="back-button" type="button" onclick="showScreen('itemDetail')" aria-label="服の詳細に戻る">‹</button><h1>画像を編集</h1></div>
+      <p class="muted small" id="editClothingName"></p>
+      <p class="hint">画像を選び直すか、背景消し・切り抜きで編集できます。保存すると登録済みの画像が上書きされ、元には戻せません。</p>
+      @await Html.PartialAsync("_PhotoEditor", "edit")
+      <p class="hint" id="editImageStatus" role="status"></p>
+      <div class="sticky-actions"><button class="primary" type="button" id="saveEditedImageButton" onclick="saveEditedImage()" disabled>画像を保存</button></div>
+    </section>

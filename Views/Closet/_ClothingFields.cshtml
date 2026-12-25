@@ -1,0 +1,45 @@
+@model string
+@using FurugiApp.Models
+@{
+    var seasonId = Model == "clothing" ? "seasonOptions" : "editSeasonOptions";
+}
+      <label class="field-label" for="@(Model)Name">アイテム名</label>
+      <input id="@(Model)Name" class="field" maxlength="80" placeholder="例：コーデュロイジャケット">
+      <label class="field-label" for="@(Model)Type">種類</label>
+      <div class="category-picker" data-category-picker="@(Model)Type">
+        <p class="category-small-label">① カテゴリを選ぶ</p>
+        <div class="category-group-row" role="group" aria-label="カテゴリ">
+          @foreach (var group in ClothingOptions.CategoryGroups)
+          {
+            <button type="button" class="category-group" data-category-group="@group.Name" aria-pressed="false">@group.Name</button>
+          }
+        </div>
+        <div class="category-detail">
+          <p class="category-small-label">② 詳しい種類を選ぶ</p>
+          <input class="category-search" type="search" placeholder="このカテゴリ内を検索" aria-label="詳しい種類を検索" autocomplete="off">
+          <div class="category-option-row" role="group" aria-label="詳しい種類"></div>
+          <p class="category-summary" role="status"></p>
+        </div>
+      </div>
+      <select class="field" id="@(Model)Type" hidden aria-hidden="true">
+        @foreach (var group in ClothingOptions.CategoryGroups)
+        {
+          <optgroup label="@group.Name">
+            @foreach (var category in group.Categories)
+            {
+              <option value="@category" data-group="@group.Name">@category</option>
+            }
+          </optgroup>
+        }
+      </select>
+      <label class="field-label" for="@(Model)Color">色</label>
+      <select class="field" id="@(Model)Color">
+        @foreach (var color in ClothingOptions.Colors)
+        {
+          <option value="@color">@color</option>
+        }
+      </select>
+      <label class="field-label">季節</label>
+      <div class="option-row" id="@seasonId"><button type="button" class="option selected" aria-pressed="true">春</button><button type="button" class="option selected" aria-pressed="true">秋</button><button type="button" class="option" aria-pressed="false">夏</button><button type="button" class="option" aria-pressed="false">冬</button></div>
+      <label class="field-label" for="@(Model)Memo">メモ（任意）</label>
+      <textarea id="@(Model)Memo" class="field clothing-memo" maxlength="1000" rows="4" placeholder="購入場所や着こなしなど"></textarea>

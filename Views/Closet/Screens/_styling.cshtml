@@ -1,0 +1,34 @@
+    <section class="screen" id="styling">
+      <div class="back-line"><button class="back-button" type="button" onclick="showScreen('outfits')" aria-label="コーデ一覧に戻る">‹</button><h1>コーデを組む</h1></div>
+      <p class="muted small">手持ちの服をクリックするか、ドラッグしてボードに置けます。置いた服はドラッグや矢印キーで移動できます。</p>
+      <div class="styling-layout">
+        <div>
+          <div class="outfit-board" id="outfitBoard" aria-label="コーデボード">
+            <p class="board-empty" id="boardEmpty">手持ちの服を選ぶと、ここに置けます。</p>
+          </div>
+          <p class="hint" id="boardStatus" role="status"></p>
+          <button class="quiet-button" type="button" id="removeMissingBoardItems" hidden>見つからない服をボードから外す</button>
+          <div class="board-tools" role="group" aria-label="選択した服の操作">
+            <button type="button" data-board-action="smaller" disabled>小さく</button>
+            <button type="button" data-board-action="bigger" disabled>大きく</button>
+            <button type="button" data-board-action="front" disabled>前へ</button>
+            <button type="button" data-board-action="back" disabled>後ろへ</button>
+            <button type="button" data-board-action="remove" disabled>外す</button>
+          </div>
+          <div class="split-buttons">
+            <button class="secondary" type="button" id="clearBoardButton" disabled>全部外す</button>
+            <button class="primary" type="button" id="saveBoardImageButton" disabled>画像として保存</button>
+          </div>
+          <div class="split-buttons">
+            <button class="primary" type="button" id="saveOutfitButton" disabled>コーデを保存</button>
+          </div>
+          <p class="hint">作業中の配置はこのブラウザーに保存されます。読み込んだコーデも、保存すると別のコーデとして追加されます。</p>
+        </div>
+        <div class="board-picker">
+          <h2>手持ちの服</h2>
+          <div class="category-row" id="boardCategories" role="group" aria-label="服の種類で絞り込み"></div>
+          <p class="hint" id="boardPickerStatus" role="status"></p>
+          <div class="picker-grid" id="boardPicker"></div>
+        </div>
+      </div>
+    </section>

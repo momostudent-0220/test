@@ -1,0 +1,6 @@
+    <section class="screen" id="itemInfoEdit">
+      <div class="back-line"><button class="back-button" type="button" onclick="showScreen('itemDetail')" aria-label="服の詳細に戻る">‹</button><h1>服の特徴を編集</h1></div>
+      @await Html.PartialAsync("_ClothingFields", "info")
+      <p class="hint" id="editInfoStatus" role="status"></p>
+      <div class="sticky-actions"><button class="primary" type="button" id="saveEditedInfoButton" onclick="saveClothingInfo()">保存</button></div>
+    </section>

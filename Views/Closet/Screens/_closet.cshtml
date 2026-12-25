@@ -1,0 +1,41 @@
+    <section class="screen active" id="closet">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">ク</span>クローゼット</div>
+        <button class="icon-button" onclick="showScreen('profile')" aria-label="プロフィール">◉</button>
+      </header>
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">MY VINTAGE CLOSET</p>
+          <h1>マイクローゼット</h1>
+          <p class="hint">このPC専用の試作です。AI判定にはOpenAIのAPIキーが必要です。</p>
+          <div class="stats"><span><strong id="itemCount">0</strong>着</span></div>
+        </div>
+        <div class="avatar">🌼</div>
+      </div>
+      <div class="quick-row">
+        <button class="quick-card" onclick="showScreen('judge')"><span class="quick-icon">？</span><strong>買う前チェック</strong><small>手持ちと合わせる</small></button>
+        <button class="quick-card" onclick="showScreen('add')"><span class="quick-icon">＋</span><strong>服を登録</strong><small>クローゼットに追加</small></button>
+        <button class="quick-card" onclick="showScreen('outfits')"><span class="quick-icon">✳</span><strong>コーデ</strong><small>一覧を見る・組む</small></button>
+        <button class="quick-card" onclick="showScreen('community')"><span class="quick-icon">♡</span><strong>みんなの古着</strong><small>着こなしを見つける</small></button>
+      </div>
+      <div class="section-title"><h2>クローゼット</h2><button onclick="showScreen('add')">＋ 服を追加</button></div>
+      <div class="closet-sticky">
+        <div class="category-row" id="categoryFilters" role="group" aria-label="種類で絞り込み">
+          <button class="chip active" data-filter="all" aria-pressed="true">すべて</button>
+          <button class="chip" data-filter="トップス">トップス</button>
+          <button class="chip" data-filter="ボトムス">ボトムス</button>
+          <button class="chip" data-filter="アウター">アウター</button>
+          <button class="chip" data-filter="靴">靴</button>
+          <button class="chip" data-filter="バッグ">バッグ</button>
+          <button class="chip" data-filter="帽子">帽子</button>
+          <button class="chip" data-filter="小物・アクセサリー">小物・アクセサリー</button>
+          <button class="chip" data-filter="その他">その他</button>
+        </div>
+        <input id="searchClothes" class="search" placeholder="🔍  名前・種類・色で検索" aria-label="名前・種類・色で服を検索">
+      </div>
+      <div class="search-summary">
+        <p class="hint" id="clothingStatus" role="status">服を読み込んでいます。</p>
+        <button id="clearClothingFilters" type="button" disabled>条件をクリア</button>
+      </div>
+      <div class="clothes-grid" id="clothesGrid"></div>
+    </section>

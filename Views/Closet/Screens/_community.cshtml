@@ -1,0 +1,20 @@
+    <section class="screen" id="community">
+      <header class="topbar"><div class="brand"><span class="brand-mark">♡</span>古着コーデ</div><button class="icon-button" onclick="toast('検索はデモです')">⌕</button></header>
+      <p class="eyebrow">VINTAGE LOOKBOOK</p>
+      <h1>みんなの古着、<br>どう着てる？</h1>
+      <p class="muted small">お気に入りの着こなしを見つけよう。</p>
+      <p class="hint">試作中のため、投稿はこのPCにのみ保存され、他の人には公開されません。</p>
+      <button class="primary" type="button" onclick="showScreen('communityPost')">＋ コーデを投稿</button>
+      <div class="section-title"><h2>このPCの投稿</h2></div>
+      <p class="hint" id="communityPostsStatus" role="status">読み込み中...</p>
+      <div class="looks-grid" id="communityPosts"></div>
+      <div class="section-title"><h2>見本コーデ</h2></div>
+      <div class="category-row" style="margin:15px 0"><button class="chip active" onclick="setChip(this)">おすすめ</button><button class="chip" onclick="setChip(this)">90s</button><button class="chip" onclick="setChip(this)">カジュアル</button><button class="chip" onclick="setChip(this)">ワーク</button></div>
+      <div class="looks-grid">
+        <button class="look-card" onclick="openLook('mio', 'community')"><div class="look-image"><div class="look-stack"><span>🧥</span><span>👖</span></div></div><div class="look-copy"><strong>オーバーサイズでゆるく</strong><small>mio</small></div></button>
+        <button class="look-card" onclick="openLook('haru', 'community')"><div class="look-image look-two"><div class="look-stack"><span>👕</span><span>👗</span></div></div><div class="look-copy"><strong>色で遊ぶレイヤード</strong><small>haru · 90s mix</small></div></button>
+        <button class="look-card" onclick="openLook('nana', 'community')"><div class="look-image look-three"><div class="look-stack"><span>👔</span><span>👖</span></div></div><div class="look-copy"><strong>古着シャツを主役に</strong><small>nana</small></div></button>
+        <button class="look-card" onclick="openLook('kei', 'community')"><div class="look-image look-two"><div class="look-stack"><span>🧥</span><span>👟</span></div></div><div class="look-copy"><strong>ワーク系の休日コーデ</strong><small>kei</small></div></button>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:17px">見本コーデはデモ用のサンプルです</p>
+    </section>

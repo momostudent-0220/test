@@ -1,0 +1,14 @@
+    <section class="screen" id="communityPost">
+      <div class="back-line"><button class="back-button" type="button" onclick="showScreen('community')" aria-label="みんなに戻る">‹</button><h1>コーデを投稿</h1></div>
+      <p class="muted small">投稿はこのPCにだけ保存されます。他の人には公開されません。</p>
+      <form id="communityPostForm">
+        <label for="postOutfit">保存したコーデ</label>
+        <select class="field" id="postOutfit" required disabled><option value="">読み込み中...</option></select>
+        <p class="hint" id="postOutfitsStatus" role="status"></p>
+        <div class="outfit-thumb post-preview" id="postPreview" aria-label="投稿するコーデのプレビュー"></div>
+        <label for="postCaption">コメント（任意・200文字以内）</label>
+        <textarea class="field" id="postCaption" maxlength="200" rows="3"></textarea>
+        <button class="primary" type="submit" id="submitCommunityPost" disabled>このPCに投稿する</button>
+      </form>
+      <p class="hint">コーデを保存してから選んでください。投稿した画像は、元の服やコーデを変更しても変わりません。</p>
+    </section>

@@ -1,0 +1,27 @@
+    <section class="screen" id="profile">
+      <header class="topbar"><div class="brand"><span class="brand-mark">ク</span>マイページ</div><button class="icon-button" onclick="toast('通知はありません')">♧</button></header>
+      <div class="panel" style="display:flex;align-items:center;gap:13px;margin:10px 0 20px"><div class="avatar">🌼</div><div><strong>マイページ</strong><div class="muted small">@(User.Identity?.IsAuthenticated == true ? $"{User.Identity.Name} でログイン中" : "ログインしていません")</div></div></div>
+      <div class="section-title"><h2>自分のスタイル</h2></div>
+      <button class="setting-row" onclick="openPreferences()"><span>好きなスタイルを設定</span><span>›</span></button>
+      <button class="setting-row" onclick="openSavedLooks()"><span>保存したコーデ</span><span>›</span></button>
+      <div class="section-title"><h2>アカウント</h2></div>
+      @if (User.Identity?.IsAuthenticated == true)
+      {
+        <form method="post" action="/account/logout">
+          @Html.AntiForgeryToken()
+          <button class="setting-row" type="submit"><span>ログアウト</span><span>›</span></button>
+        </form>
+      }
+      else
+      {
+        <button class="setting-row" onclick="showScreen('login')"><span>ログイン</span><span>›</span></button>
+      }
+      <p class="hint">服・コーデ・投稿はログインしたアカウントごとに表示されます。好みはこのブラウザーに保存されます。</p>
+      <button class="setting-row" onclick="showScreen('premium')"><span>プレミアム</span><span>未登録　›</span></button>
+      <button class="setting-row" onclick="exportCsv()"><span>クローゼットのデータを書き出す</span><span>CSV　›</span></button>
+      <button class="setting-row" onclick="toast('通知設定はデモです')"><span>通知設定</span><span>›</span></button>
+      <div class="section-title"><h2>このアプリについて</h2></div>
+      <button class="setting-row" onclick="toast('利用規約画面はデモです')"><span>利用規約・プライバシー</span><span>›</span></button>
+      <button class="setting-row" onclick="toast('サポート画面はデモです')"><span>お問い合わせ</span><span>›</span></button>
+      <p class="hint" style="text-align:center;margin-top:25px">クローゼット　画面プロトタイプ</p>
+    </section>

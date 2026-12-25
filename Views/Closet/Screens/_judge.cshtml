@@ -1,0 +1,15 @@
+    <section class="screen" id="judge">
+      <div class="back-line"><button class="back-button" onclick="showScreen('closet')">‹</button><h1>買うか迷ったら</h1></div>
+      <p class="muted small">お店で気になった服を撮って、手持ちと合わせてみよう。</p>
+      <div class="upload-box" style="min-height:270px">
+        <input id="newItemInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="気になる服の写真を選ぶ">
+        <div class="upload-placeholder" id="newItemPlaceholder"><span>📸</span><strong>気になる服を撮影・選択</strong><p class="small">全体が写るように撮ってね。スクショはコピーして Ctrl+V で貼り付け</p></div>
+        <img id="newItemPreview" alt="気になる服のプレビュー">
+      </div>
+      <label class="field-label" style="display:flex;align-items:flex-start;gap:8px;font-weight:600;line-height:1.6">
+        <input id="judgeConsent" type="checkbox" style="margin-top:4px">
+        <span>この写真と登録した服の情報をOpenAIへ送信して判定します。外部送信とAPI利用料が発生する可能性を確認しました。</span>
+      </label>
+      <button class="primary" id="runJudgeButton" onclick="runJudge()">AIで相性をチェック</button>
+      <p class="hint" id="judgeStatus" role="status" style="text-align:center;margin-top:12px">写真は5MB以下のJPEG・PNG・WebP。判定は1分に5回までです。</p>
+    </section>

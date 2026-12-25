@@ -1,0 +1,8 @@
+    <section class="screen" id="add">
+      <div class="back-line"><button class="back-button" onclick="showScreen('closet')">‹</button><h1>服を登録</h1></div>
+      <p class="muted small">お気に入りの古着をクローゼットに追加しよう。</p>
+      @await Html.PartialAsync("_PhotoEditor", "add")
+      @await Html.PartialAsync("_ClothingFields", "clothing")
+      <p class="hint">写真はJPEG・PNG・WebP形式で5MBまでです。</p>
+      <div class="sticky-actions"><button class="primary" id="saveClothingButton" onclick="saveClothing()">クローゼットに追加</button></div>
+    </section>

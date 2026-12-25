@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>クローゼット</title>
+  <link rel="stylesheet" href="@Url.Content("~/css/closet.css")?v=11">
+</head>
+<body class="view-web" data-account="@(User.Identity?.IsAuthenticated == true ? User.Identity.Name : "")">
+  <main class="app">
+    <form id="antiforgery" hidden>@Html.AntiForgeryToken()</form>
+    @await Html.PartialAsync("Screens/_closet")
+
+    @await Html.PartialAsync("Screens/_add")
+
+    @await Html.PartialAsync("Screens/_itemDetail")
+
+    @await Html.PartialAsync("Screens/_itemEdit")
+
+    @await Html.PartialAsync("Screens/_itemInfoEdit")
+
+    @await Html.PartialAsync("Screens/_judge")
+
+    @await Html.PartialAsync("Screens/_judgeResult")
+
+    @await Html.PartialAsync("Screens/_outfits")
+
+    @await Html.PartialAsync("Screens/_styling")
+
+    @await Html.PartialAsync("Screens/_stylingSample")
+
+    @await Html.PartialAsync("Screens/_community")
+
+    @await Html.PartialAsync("Screens/_communityPost")
+
+    @await Html.PartialAsync("Screens/_lookDetail")
+
+    @await Html.PartialAsync("Screens/_generate")
+
+    @await Html.PartialAsync("Screens/_premium")
+
+    @await Html.PartialAsync("Screens/_profile")
+
+    @await Html.PartialAsync("Screens/_preferences")
+
+    @await Html.PartialAsync("Screens/_savedLooks")
+
+    @await Html.PartialAsync("Screens/_login")
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="メインメニュー">
+      <button class="nav-item active" data-screen="closet" onclick="showScreen('closet')"><span>▦</span>クローゼット</button>
+      <button class="nav-item" data-screen="outfits" onclick="showScreen('outfits')"><span>✳</span>コーデ</button>
+      <button class="nav-item add-nav" data-screen="add" onclick="showScreen('add')"><span>＋</span>登録</button>
+      <button class="nav-item" data-screen="community" onclick="showScreen('community')"><span>♡</span>みんな</button>
+      <button class="nav-item" data-screen="profile" onclick="showScreen('profile')"><span>◉</span>マイページ</button>
+    </nav>
+  </main>
+
+  <button class="view-toggle" id="viewToggle" onclick="toggleView()"></button>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="@Url.Content("~/js/photo-editor.js")?v=4"></script>
+  <script src="@Url.Content("~/js/outfit-board.js")?v=8"></script>
+  <script src="@Url.Content("~/js/outfit-list.js")?v=2"></script>
+  <script src="@Url.Content("~/js/community.js")?v=2"></script>
+  <script src="@Url.Content("~/js/closet.js")?v=14"></script>
+</body>
+</html>

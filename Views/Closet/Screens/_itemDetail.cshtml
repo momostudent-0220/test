@@ -1,0 +1,10 @@
+    <section class="screen" id="itemDetail">
+      <div class="back-line"><button class="back-button" onclick="showScreen('closet')">‹</button><h1>服の詳細</h1></div>
+      <div class="detail-photo photo-olive"><img id="detailImage" alt=""></div>
+      <div class="detail-summary"><div><p class="eyebrow" id="detailCategory"></p><h1 id="detailName"></h1><div class="tag-row"><span class="soft-tag" id="detailColor"></span><span class="soft-tag" id="detailSeasons"></span></div></div></div>
+      <div class="detail-note" id="detailMemoBox" hidden><strong>メモ</strong><p id="detailMemo"></p></div>
+      <button class="primary" type="button" onclick="openImageEditor()">画像を編集</button>
+      <button class="secondary" type="button" onclick="openInfoEditor()">服の特徴を編集</button>
+      <button class="quiet-button" type="button" id="deleteClothingButton" onclick="deleteClothing()">この服を削除</button>
+      <p class="hint" id="deleteClothingStatus" role="status"></p>
+    </section>

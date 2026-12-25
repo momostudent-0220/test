@@ -1,0 +1,41 @@
+@model string
+<div id="@(Model)-photoEditor">
+      <div class="upload-box">
+        <input id="@(Model)-photoInput" data-photo-role="photoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="服の写真を選ぶ">
+        <div class="upload-placeholder" id="@(Model)-uploadPlaceholder" data-photo-role="uploadPlaceholder"><span>📷</span><strong>写真を撮る・選ぶ</strong><p class="small">服が見やすい写真がおすすめ。スクショはコピーして Ctrl+V で貼り付け</p></div>
+        <img id="@(Model)-photoPreview" data-photo-role="photoPreview" alt="選択した服のプレビュー">
+      </div>
+      <div class="cutout-actions" id="@(Model)-cutoutTools" data-photo-role="cutoutTools" hidden>
+        <button class="primary" type="button" id="@(Model)-autoCutout" data-photo-role="autoCutout">AIで背景を消す</button>
+        <button class="secondary" type="button" id="@(Model)-openCutout" data-photo-role="openCutout">写真を切り抜く</button>
+        <button class="quiet-button" type="button" id="@(Model)-restorePhoto" data-photo-role="restorePhoto" hidden>元の写真に戻す</button>
+      </div>
+      <p class="hint" id="@(Model)-autoCutoutHint" data-photo-role="autoCutoutHint" hidden>AIの初回利用時はプログラムとモデルをダウンロードします。写真はブラウザー内で処理します。人物が写っている場合、人物も残ることがあります。</p>
+      <p class="hint" id="@(Model)-autoCutoutStatus" data-photo-role="autoCutoutStatus" role="status"></p>
+      <div class="cutout-editor panel" id="@(Model)-cutoutEditor" data-photo-role="cutoutEditor" hidden>
+        <strong>写真を切り抜く</strong>
+        <label class="field-label" for="@(Model)-cutoutMode">切り抜き方法</label>
+        <select class="field" id="@(Model)-cutoutMode" data-photo-role="cutoutMode">
+          <option value="background">背景をタップして消す</option>
+          <option value="trace">服の輪郭をなぞる</option>
+        </select>
+        <p class="hint" id="@(Model)-backgroundHint" data-photo-role="backgroundHint">消したい背景をタップしてください。似た色がつながっている部分を消します。服まで消えたら「ひとつ戻す」を押してください。</p>
+        <div id="@(Model)-backgroundSettings" data-photo-role="backgroundSettings">
+          <label class="field-label" for="@(Model)-cutoutTolerance">消す色の範囲（広げると似た色も消えます）</label>
+          <input id="@(Model)-cutoutTolerance" data-photo-role="cutoutTolerance" type="range" min="0" max="100" value="15">
+          <p class="hint">範囲を変えた後に背景をタップしてください。単色の背景に向いています。</p>
+        </div>
+        <p class="hint" id="@(Model)-traceHint" data-photo-role="traceHint" hidden>服の周りを指やマウスでなぞって囲んでください。途中で指を離しても続きからなぞれます。</p>
+        <p class="hint">キーボードでは矢印キーで移動し、Enterで指定できます。</p>
+        <p class="hint">方法を切り替えると編集中の変更は最初からになります。</p>
+        <p class="hint">切り抜いた画像は透過PNGになり、長辺が1600ピクセルを超える場合は縮小されます。</p>
+        <canvas class="cutout-canvas" id="@(Model)-cutoutCanvas" data-photo-role="cutoutCanvas" tabindex="0" aria-label="切り抜く範囲の指定"></canvas>
+        <p class="hint" id="@(Model)-cutoutStatus" data-photo-role="cutoutStatus" role="status"></p>
+        <div class="cutout-actions">
+          <button class="secondary" type="button" id="@(Model)-undoCutoutPoint" data-photo-role="undoCutoutPoint">ひとつ戻す</button>
+          <button class="secondary" type="button" id="@(Model)-resetCutoutPoints" data-photo-role="resetCutoutPoints">最初から</button>
+          <button class="primary" type="button" id="@(Model)-applyCutout" data-photo-role="applyCutout">切り抜く</button>
+          <button class="quiet-button" type="button" id="@(Model)-cancelCutout" data-photo-role="cancelCutout">やめる</button>
+        </div>
+      </div>
+</div>

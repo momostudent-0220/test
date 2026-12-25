@@ -1,0 +1,9 @@
+    <section class="screen" id="lookDetail">
+      <div class="back-line"><button class="back-button" onclick="lookBackScreen === 'savedLooks' ? openSavedLooks() : showScreen(lookBackScreen)" aria-label="戻る">‹</button><h1>コーデの詳細</h1></div>
+      <div class="outfit-large"><div class="look-stack" id="lookDetailItems"></div></div>
+      <div class="detail-summary"><div><p class="eyebrow">VINTAGE LOOKBOOK</p><h1 id="lookDetailTitle"></h1><p class="muted small" id="lookDetailAuthor"></p></div><button class="icon-button" id="lookDetailSave" onclick="toggleSavedLook(currentLookId)" aria-label="コーデを保存">♡</button></div>
+      <div class="detail-note">見本コーデのサンプルです。</div>
+      <div class="section-title"><h2>使ったアイテム</h2></div>
+      <div class="outfit-preview" id="lookDetailPieces"></div>
+      <button class="secondary" style="margin-top:20px" onclick="toast('似たアイテムを探す機能はデモです')">手持ちの服で似たコーデを作る</button>
+    </section>

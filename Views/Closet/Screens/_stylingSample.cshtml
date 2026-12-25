@@ -1,0 +1,16 @@
+    <section class="screen" id="stylingSample">
+      <button class="back-button" id="stylingBack" onclick="openSavedLooks()" aria-label="保存したコーデに戻る" hidden>‹</button>
+      <header class="topbar"><div class="brand"><span class="brand-mark">✳</span>今日のコーデ</div><button class="icon-button" onclick="toast('条件を選ぶ機能はデモです')">☷</button></header>
+      <p class="eyebrow">OUTFIT FROM YOUR CLOSET</p>
+      <h1>手持ちの服で<br>組んでみたよ。</h1>
+      <p class="muted small">これはサンプル表示です。登録した服を使うAIコーデ提案は未接続です。</p>
+      <div class="tabs"><button class="tab active" onclick="setTab(this)">いつもの</button><button class="tab" onclick="setTab(this)">新しい組合せ</button><button class="tab" onclick="setTab(this)">季節に合わせる</button></div>
+      <div class="panel" style="padding:10px">
+        <div class="outfit-large"><div class="look-stack"><span>🧥</span><span>👕</span><span>👖</span></div></div>
+        <div style="padding:12px 7px 3px"><strong style="font-size:13px">古着ミックスの休日コーデ</strong><p class="muted small" style="margin:5px 0">ゆるめジャケット × ロゴスウェット × ストレートデニム</p><div class="tag-row"><span class="soft-tag">手持ち3着</span><span class="soft-tag">秋・冬</span></div></div>
+      </div>
+      <div class="split-buttons"><button class="secondary" id="stylingSave" onclick="toggleSavedLook('styling')">♡ 保存</button><button class="primary" onclick="toast('別のコーデを見る機能はデモです')">別のコーデを見る ↻</button></div>
+      <div class="section-title"><h2>使ったアイテム</h2><button onclick="showScreen('closet')">一覧を見る</button></div>
+      <div class="outfit-preview"><div class="outfit-piece">🧥</div><div class="outfit-piece" style="background:#dce5e8">👕</div><div class="outfit-piece" style="background:#e8dfce">👖</div></div>
+      <button class="secondary" style="margin-top:12px" onclick="showScreen('generate')">このコーデの画像を生成 <span>✦ プレミアム</span></button>
+    </section>
