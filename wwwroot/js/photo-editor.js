@@ -89,7 +89,7 @@ function createPhotoEditor(root, saveButton) {
   document.addEventListener("paste", event => {
     if (!root.closest(".screen")?.classList.contains("active")) return;
     const imageItem = Array.from(event.clipboardData?.items || [])
-      .find(item => item.kind === "file" && ["image/jpeg", "image/png", "image/webp"].includes(item.type));
+      .find(item => item.kind === "file" && (item.type.startsWith("image/") || item.type === ""));
     const file = imageItem?.getAsFile();
     if (!file) return;
 
@@ -395,9 +395,61 @@ function createPhotoEditor(root, saveButton) {
     }, "image/png");
   });
 
+  async function getOptimizedPhoto() {
+    const source = cutoutBlob || sourceFile;
+    if (!source) return null;
+
+    let bitmap;
+    let fallbackUrl = null;
+    if (typeof createImageBitmap === "function") {
+      bitmap = await createImageBitmap(source);
+    } else {
+      fallbackUrl = URL.createObjectURL(source);
+      bitmap = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("HEICなど、ブラウザーで読み込めない形式です。別の写真を選んでください。"));
+        image.src = fallbackUrl;
+      });
+    }
+
+    try {
+      const width = bitmap.naturalWidth || bitmap.width;
+      const height = bitmap.naturalHeight || bitmap.height;
+      const scale = Math.min(1, 1024 / Math.max(width, height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      const context = canvas.getContext("2d");
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+      const encode = type => new Promise(resolve => canvas.toBlob(resolve, type, 0.86));
+      let result = await encode("image/webp");
+
+      // Safariなど、WebPの書き出しに対応しない場合はJPEGへフォールバック
+      if (!result || result.type !== "image/webp") {
+        context.globalCompositeOperation = "destination-over";
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        result = await encode("image/jpeg");
+      }
+
+      if (!result) throw new Error("写真をJPEGまたはWebPに変換できませんでした。");
+      if (result.type !== "image/jpeg" && result.type !== "image/webp") {
+        throw new Error("写真をJPEGまたはWebPに変換できませんでした。別の写真を選んでください。");
+      }
+
+      const extension = result.type === "image/jpeg" ? "jpg" : "webp";
+      return new File([result], `photo.${extension}`, { type: result.type });
+    } finally {
+      if (typeof bitmap.close === "function") bitmap.close();
+      if (fallbackUrl) URL.revokeObjectURL(fallbackUrl);
+    }
+  }
+
   return {
     loadPhoto,
-    getPhoto: () => cutoutBlob || sourceFile,
+    getPhoto: getOptimizedPhoto,
     reset: () => {
       resetPhoto();
       photoInput.value = "";

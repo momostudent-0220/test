@@ -8,7 +8,8 @@ namespace FurugiApp.Controllers;
 [Authorize(Policy = "Account")]
 public sealed class CommunityController(CommunityPostService posts) : Controller
 {
-    private string Owner => User.Identity?.Name ?? throw new InvalidOperationException("認証されたユーザー名がありません。");
+    private string Owner => User.FindFirst("sub")?.Value ?? throw new InvalidOperationException("SupabaseユーザーIDがありません。");
+    private string AccessToken => User.FindFirst("access_token")?.Value ?? throw new InvalidOperationException("Supabaseアクセストークンがありません。");
     [HttpGet("/community/posts")]
     public async Task<IActionResult> List(CancellationToken cancellationToken)
         => Json(await posts.ListAsync(Owner, cancellationToken));
@@ -36,7 +37,7 @@ public sealed class CommunityController(CommunityPostService posts) : Controller
         if (!ModelState.IsValid) return BadRequest(new { message = "コーデとコメントを確認してください。" });
         try
         {
-            var post = await posts.CreateAsync(Owner, input, cancellationToken);
+            var post = await posts.CreateAsync(Owner, AccessToken, input, cancellationToken);
             return CreatedAtAction(nameof(Get), new { id = post.Id }, post);
         }
         catch (ArgumentException exception)

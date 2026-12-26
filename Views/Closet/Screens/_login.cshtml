@@ -5,10 +5,10 @@
         <p class="muted small">ログインしてクローゼットを続けよう。</p>
         <form method="post" action="/account/login">
           @Html.AntiForgeryToken()
-          <label class="field-label" for="username">ユーザー名</label><input id="username" name="username" class="field" type="text" autocomplete="username" maxlength="32" required>
+          <label class="field-label" for="email">メールアドレス</label><input id="email" name="email" class="field" type="email" autocomplete="username" maxlength="254" required>
           <label class="field-label" for="password">パスワード</label><input id="password" name="password" class="field" type="password" autocomplete="current-password" maxlength="128" required>
-          <p id="loginError" class="small" role="alert" style="color:#a63c30;margin-top:10px" hidden>ユーザー名またはパスワードが違います。</p>
-          <p id="registeredNotice" class="small" role="status" style="margin-top:10px" hidden>登録しました。ログインしてください。</p>
+          <p id="loginError" class="small" role="alert" style="color:#a63c30;margin-top:10px" hidden>メールアドレスまたはパスワードが違います。</p>
+          <p id="registeredNotice" class="small" role="status" style="margin-top:10px" hidden>登録しました。確認メールの案内に従ってからログインしてください。</p>
           <button class="primary" style="margin-top:18px" type="submit">ログイン</button>
         </form>
         <button class="quiet-button" type="button" onclick="showScreen('register')">新規登録はこちら</button>
@@ -18,14 +18,11 @@
     <section class="screen" id="register">
       <div class="topbar"><div class="brand"><span class="brand-mark">ク</span>新規登録</div><button class="icon-button" onclick="showScreen('login')" aria-label="ログインに戻る">×</button></div>
       <h1>アカウントを作成</h1>
-      <p class="hint">このPC専用の試作です。普段使っているパスワードは使用しないでください。</p>
+      <p class="hint">メールアドレスで登録します。普段使っているパスワードは使用しないでください。</p>
       <form method="post" action="/account/register">
         @Html.AntiForgeryToken()
-        <label class="field-label" for="registerUsername">ユーザー名（半角英数字・_・-、3〜32文字）</label>
-        <input id="registerUsername" name="username" class="field" type="text" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" required>
-        <label class="field-label" for="registerEmail">メールアドレス（準備中）</label>
-        <input id="registerEmail" class="field" type="email" placeholder="メールアドレスの登録は準備中です" aria-describedby="registerEmailHint" disabled>
-        <p id="registerEmailHint" class="hint">メールアドレスの登録・本人確認は後日対応予定です。</p>
+        <label class="field-label" for="registerEmail">メールアドレス</label>
+        <input id="registerEmail" name="email" class="field" type="email" autocomplete="email" maxlength="254" required>
         <label class="field-label" for="registerPassword">パスワード（12〜128文字）</label>
         <input id="registerPassword" name="password" class="field" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
         <label class="field-label" for="confirmPassword">パスワード（確認）</label>

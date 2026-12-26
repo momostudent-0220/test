@@ -22,8 +22,9 @@ public sealed class JudgeController(JudgeService judgeService) : Controller
 
         try
         {
-            var owner = User.Identity?.Name ?? throw new InvalidOperationException("認証されたユーザー名がありません。");
-            return Ok(await judgeService.JudgeAsync(owner, request, cancellationToken));
+            var owner = User.FindFirst("sub")?.Value ?? throw new InvalidOperationException("SupabaseユーザーIDがありません。");
+            var accessToken = User.FindFirst("access_token")?.Value ?? throw new InvalidOperationException("Supabaseアクセストークンがありません。");
+            return Ok(await judgeService.JudgeAsync(owner, accessToken, request, cancellationToken));
         }
         catch (ArgumentException exception)
         {

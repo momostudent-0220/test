@@ -8,6 +8,7 @@ public sealed class JudgeService(ClothesService clothes, OpenAiClient aiClient)
 
     public async Task<JudgeResult> JudgeAsync(
         string owner,
+        string accessToken,
         JudgeRequest request,
         CancellationToken cancellationToken)
     {
@@ -31,7 +32,7 @@ public sealed class JudgeService(ClothesService clothes, OpenAiClient aiClient)
             throw new ArgumentException("写真はJPEG・PNG・WebPを選んでください。");
         }
 
-        var closetItems = await clothes.ListAsync(owner, cancellationToken);
+        var closetItems = await clothes.ListAsync(owner, accessToken, cancellationToken);
         return await aiClient.JudgeAsync(image, contentType, closetItems, cancellationToken);
     }
 }

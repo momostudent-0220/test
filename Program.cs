@@ -1,9 +1,7 @@
 using System.Net;
-using FurugiApp.Data;
 using FurugiApp.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
 
 // 概要
 // Point：このファイルは、Webアプリの準備と起動を担当します。
@@ -12,27 +10,22 @@ using Microsoft.EntityFrameworkCore;
 // Point：つまり、Program.csはアプリの起動設定の入口です。
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, 5092));
-builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<AppDbContext>(options =>
+if (string.IsNullOrWhiteSpace(builder.Configuration["ASPNETCORE_URLS"]))
 {
-    var connectionString = builder.Configuration.GetConnectionString("Supabase");
-    if (string.IsNullOrWhiteSpace(connectionString))
-    {
-        throw new InvalidOperationException("SupabaseのDB接続文字列が設定されていません。");
-    }
-
-    options.UseNpgsql(connectionString);
-});
+    builder.WebHost.UseUrls("http://127.0.0.1:5092");
+}
+builder.Services.AddControllersWithViews();
+builder.Services.AddHttpClient("Supabase", client => client.Timeout = TimeSpan.FromSeconds(30));
+builder.Services.AddSingleton<SupabaseService>();
 builder.Services.AddSingleton<ClothesService>();
 builder.Services.AddSingleton<OutfitService>();
 builder.Services.AddSingleton<CommunityPostService>();
-builder.Services.AddSingleton<AccountService>();
 builder.Services.AddHttpClient<OpenAiClient>(client => client.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<JudgeService>();
 builder.Services.AddAuthorization(options =>
     options.AddPolicy("Account", policy => policy.RequireAuthenticatedUser()
-        .RequireAssertion(context => AccountService.ValidUsername(context.User.Identity?.Name))));
+        .RequireAssertion(context => Guid.TryParse(context.User.FindFirst("sub")?.Value, out _) &&
+            !string.IsNullOrWhiteSpace(context.User.FindFirst("access_token")?.Value))));
 //上限値の設定
 builder.Services.AddRateLimiter(options =>
 {
@@ -67,7 +60,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.Name = "FurugiApp.Account";
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Strict;
-        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.ExpireTimeSpan = TimeSpan.FromHours(1);
         options.Events.OnRedirectToLogin = context =>
         {
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
@@ -84,14 +77,16 @@ var app = builder.Build();
 // ミドルウェアの設定
 app.Use(async (context, next) =>
 {
-    
-    var remote = context.Connection.RemoteIpAddress;
-    var host = context.Request.Host.Host;
-    if (remote is null || !IPAddress.IsLoopback(remote) ||
-        !string.Equals(host, "127.0.0.1", StringComparison.OrdinalIgnoreCase))
+    if (app.Environment.IsDevelopment())
     {
-        context.Response.StatusCode = StatusCodes.Status403Forbidden;
-        return;
+        var remote = context.Connection.RemoteIpAddress;
+        var host = context.Request.Host.Host;
+        if (remote is null || !IPAddress.IsLoopback(remote) ||
+            !string.Equals(host, "127.0.0.1", StringComparison.OrdinalIgnoreCase))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return;
+        }
     }
 
     context.Response.Headers.XContentTypeOptions = "nosniff";

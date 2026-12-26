@@ -37,9 +37,9 @@ public sealed class CommunityPostService(IWebHostEnvironment environment, Outfit
         }
     }
 
-    public async Task<CommunityPostResponse> CreateAsync(string owner, CreateCommunityPostRequest input, CancellationToken cancellationToken)
+    public async Task<CommunityPostResponse> CreateAsync(string owner, string accessToken, CreateCommunityPostRequest input, CancellationToken cancellationToken)
     {
-        var outfit = (await outfits.ListAsync(owner, cancellationToken)).FirstOrDefault(item => item.Id == input.OutfitId);
+        var outfit = (await outfits.ListAsync(owner, accessToken, cancellationToken)).FirstOrDefault(item => item.Id == input.OutfitId);
         if (outfit is null) throw new ArgumentException("保存したコーデが見つかりません。");
         var caption = (input.Caption ?? "").Trim();
         if (caption.Length > 200) throw new ArgumentException("コメントは200文字以内にしてください。");

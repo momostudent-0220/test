@@ -619,8 +619,14 @@ async function openImageEditor() {
 async function saveEditedImage() {
   const item = currentClothing;
   const version = editLoadVersion;
-  const photo = editPhotoEditor.getPhoto();
   const status = document.getElementById("editImageStatus");
+  let photo;
+  try {
+    photo = await editPhotoEditor.getPhoto();
+  } catch (error) {
+    status.textContent = error.message || "写真を準備できませんでした。";
+    return;
+  }
   if (!item || !photo || photo.size === 0 || photo.size > 5 * 1024 * 1024) {
     status.textContent = "5MB以下の写真を選んでください。";
     return;
@@ -712,7 +718,13 @@ async function loadClothing() {
 
 async function saveClothing() {
   const name = document.getElementById("clothingName").value.trim();
-  const photo = addPhotoEditor.getPhoto();
+  let photo;
+  try {
+    photo = await addPhotoEditor.getPhoto();
+  } catch (error) {
+    alert(error.message || "写真を準備できませんでした。");
+    return;
+  }
   if (!name || name.length > 80 || !photo || photo.size > 5 * 1024 * 1024) {
     alert("名前（80文字以内）と5MB以下の写真を入力してください。");
     return;
@@ -808,16 +820,16 @@ function exportCsv() {
 const pageParams = new URLSearchParams(window.location.search);
 if (pageParams.get("screen") === "login") {
   const loginError = document.getElementById("loginError");
-  if (pageParams.get("error") === "storage") loginError.textContent = "アカウントデータを読み込めませんでした。管理者に確認してください。";
-  loginError.hidden = !["1", "storage"].includes(pageParams.get("error"));
+  if (pageParams.get("error") === "service") loginError.textContent = "ログインサービスに接続できません。時間をおいて再度お試しください。";
+  loginError.hidden = !["1", "service"].includes(pageParams.get("error"));
   document.getElementById("registeredNotice").hidden = pageParams.get("registered") !== "1";
   showScreen("login");
 } else if (pageParams.get("screen") === "register") {
   const messages = {
-    invalid: "ユーザー名またはパスワードの形式を確認してください。",
+    invalid: "メールアドレスまたはパスワードの形式を確認してください。",
     mismatch: "パスワードが一致しません。",
-    duplicate: "このユーザー名は既に使われています。",
-    storage: "アカウントを保存できませんでした。管理者に確認してください。"
+    confirm: "登録を完了できませんでした。入力内容をご確認ください。",
+    service: "登録サービスに接続できません。時間をおいて再度お試しください。"
   };
   const registerError = document.getElementById("registerError");
   const message = messages[pageParams.get("error")];

@@ -14,6 +14,7 @@ public sealed class Clothing
     public string Memo { get; set; } = "";
     public DateTimeOffset CreatedAt { get; set; }
     public string ImageContentType { get; set; } = "";
+    public string ImagePath { get; set; } = "";
     public byte[] Image { get; set; } = [];
 }
 

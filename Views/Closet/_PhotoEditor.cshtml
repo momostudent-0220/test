@@ -1,8 +1,8 @@
 @model string
 <div id="@(Model)-photoEditor">
       <div class="upload-box">
-        <input id="@(Model)-photoInput" data-photo-role="photoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="服の写真を選ぶ">
-        <div class="upload-placeholder" id="@(Model)-uploadPlaceholder" data-photo-role="uploadPlaceholder"><span>📷</span><strong>写真を撮る・選ぶ</strong><p class="small">服が見やすい写真がおすすめ。スクショはコピーして Ctrl+V で貼り付け</p></div>
+        <input id="@(Model)-photoInput" data-photo-role="photoInput" type="file" accept="image/*,.png,.jpg,.jpeg,.webp" aria-label="服の写真を選ぶ">
+        <div class="upload-placeholder" id="@(Model)-uploadPlaceholder" data-photo-role="uploadPlaceholder"><span>📷</span><strong>写真を撮る・選ぶ</strong><p class="small">服が見やすい写真がおすすめ。スクリーンショットやPNGも選択できます。貼り付けは Ctrl+V / ⌘V</p></div>
         <img id="@(Model)-photoPreview" data-photo-role="photoPreview" alt="選択した服のプレビュー">
       </div>
       <div class="cutout-actions" id="@(Model)-cutoutTools" data-photo-role="cutoutTools" hidden>
