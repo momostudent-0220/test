@@ -10,7 +10,12 @@ create table if not exists public.outfits (
 
 alter table public.outfits enable row level security;
 
-grant select, insert, delete on public.outfits to authenticated;
+grant select, insert, update, delete on public.outfits to authenticated;
+
+drop policy if exists "本人のコーデだけ参照" on public.outfits;
+drop policy if exists "本人のコーデだけ追加" on public.outfits;
+drop policy if exists "本人のコーデだけ更新" on public.outfits;
+drop policy if exists "本人のコーデだけ削除" on public.outfits;
 
 create policy "本人のコーデだけ参照"
     on public.outfits for select
@@ -20,6 +25,12 @@ create policy "本人のコーデだけ参照"
 create policy "本人のコーデだけ追加"
     on public.outfits for insert
     to authenticated
+    with check (auth.uid() = user_id);
+
+create policy "本人のコーデだけ更新"
+    on public.outfits for update
+    to authenticated
+    using (auth.uid() = user_id)
     with check (auth.uid() = user_id);
 
 create policy "本人のコーデだけ削除"

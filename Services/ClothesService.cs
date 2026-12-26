@@ -49,7 +49,12 @@ public sealed class ClothesService(IWebHostEnvironment environment, SupabaseServ
 
         var (image, contentType) = await ReadPhotoAsync(input.Photo, cancellationToken);
         var id = Guid.NewGuid();
-        var extension = contentType == "image/webp" ? "webp" : "jpg";
+        var extension = contentType switch
+        {
+            "image/png" => "png",
+            "image/webp" => "webp",
+            _ => "jpg"
+        };
         var imagePath = SupabaseService.ClothingPath(owner, id, extension);
 
         var item = new Clothing
@@ -226,7 +231,7 @@ public sealed class ClothesService(IWebHostEnvironment environment, SupabaseServ
     {
         if (photo is null || photo.Length == 0 || photo.Length > MaxImageBytes)
         {
-            throw new ArgumentException("写真は5MB以下のJPEGまたはWebPを選んでください。");
+            throw new ArgumentException("写真は5MB以下のJPEG・PNG・WebPを選んでください。");
         }
 
         await using var buffer = new MemoryStream();
@@ -235,11 +240,11 @@ public sealed class ClothesService(IWebHostEnvironment environment, SupabaseServ
         var contentType = DetectImageContentType(image);
         if (contentType is null)
         {
-            throw new ArgumentException("写真はJPEGまたはWebPを選んでください。");
+            throw new ArgumentException("写真はJPEG・PNG・WebPを選んでください。");
         }
 
-        if (contentType is not ("image/jpeg" or "image/webp"))
-            throw new ArgumentException("アップロード前に写真をJPEGまたはWebPへ変換してください。");
+        if (contentType is not ("image/jpeg" or "image/png" or "image/webp"))
+            throw new ArgumentException("アップロード可能な形式はJPEG・PNG・WebPです。");
 
         return (image, contentType);
     }

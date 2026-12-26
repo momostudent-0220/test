@@ -426,20 +426,17 @@ function createPhotoEditor(root, saveButton) {
       const encode = type => new Promise(resolve => canvas.toBlob(resolve, type, 0.86));
       let result = await encode("image/webp");
 
-      // Safariなど、WebPの書き出しに対応しない場合はJPEGへフォールバック
+      // SafariなどでWebPを書き出せない場合だけPNGを使う。透明部分を塗りつぶさない。
       if (!result || result.type !== "image/webp") {
-        context.globalCompositeOperation = "destination-over";
-        context.fillStyle = "#fff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        result = await encode("image/jpeg");
+        result = await encode("image/png");
       }
 
-      if (!result) throw new Error("写真をJPEGまたはWebPに変換できませんでした。");
-      if (result.type !== "image/jpeg" && result.type !== "image/webp") {
-        throw new Error("写真をJPEGまたはWebPに変換できませんでした。別の写真を選んでください。");
+      if (!result) throw new Error("写真をWebPまたはPNGに変換できませんでした。");
+      if (result.type !== "image/png" && result.type !== "image/webp") {
+        throw new Error("写真をWebPまたはPNGに変換できませんでした。別の写真を選んでください。");
       }
 
-      const extension = result.type === "image/jpeg" ? "jpg" : "webp";
+      const extension = result.type === "image/png" ? "png" : "webp";
       return new File([result], `photo.${extension}`, { type: result.type });
     } finally {
       if (typeof bitmap.close === "function") bitmap.close();

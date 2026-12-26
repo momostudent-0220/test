@@ -3,6 +3,6 @@
       <p class="muted small">お気に入りの古着をクローゼットに追加しよう。</p>
       @await Html.PartialAsync("_PhotoEditor", "add")
       @await Html.PartialAsync("_ClothingFields", "clothing")
-      <p class="hint">写真・スクリーンショットを選べます。貼り付けは Ctrl+V / ⌘V。アップロード時にJPEGまたはWebPへ変換します。</p>
+      <p class="hint">写真・スクリーンショットを選べます。貼り付けは Ctrl+V / ⌘V。アップロード時に透過を保ったままWebPまたはPNGへ変換します。</p>
       <div class="sticky-actions"><button class="primary" id="saveClothingButton" onclick="saveClothing()">クローゼットに追加</button></div>
     </section>

@@ -45,7 +45,13 @@ public sealed class SupabaseService(IConfiguration configuration, IHttpClientFac
     public async Task UploadClothingImageAsync(string userId, Guid id, string extension, byte[] image, string accessToken, CancellationToken cancellationToken)
     {
         var path = ClothingPath(userId, id, extension);
-        using var response = await SendAsync(HttpMethod.Post, $"/storage/v1/object/clothes/{path}", image, null, accessToken, cancellationToken, extension == "webp" ? "image/webp" : "image/jpeg");
+        var contentType = extension switch
+        {
+            "png" => "image/png",
+            "webp" => "image/webp",
+            _ => "image/jpeg"
+        };
+        using var response = await SendAsync(HttpMethod.Post, $"/storage/v1/object/clothes/{path}", image, null, accessToken, cancellationToken, contentType);
     }
 
     public async Task DeleteClothingImageAsync(string path, string accessToken, CancellationToken cancellationToken)
